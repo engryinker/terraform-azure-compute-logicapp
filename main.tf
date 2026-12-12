@@ -7,10 +7,10 @@ module "logic_app" {
   version  = "0.1.2"
   for_each = var.logic_apps
 
-  name                               = each.value.name
+  name                               = local.logic_apps_names[each.key]
   location                           = var.location
   resource_group_name                = var.resource_group_name
-  tags                               = coalesce(each.value.tags, var.tags)
+  tags                               = local.logic_apps_tags[each.key]
   enable_telemetry                   = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   logic_app_definition               = each.value.logic_app_definition
   managed_identities                 = each.value.managed_identities
